@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard & Reports - IOCL Fuel Station</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="logo">
+                    <img src="https://www.iocl.com/assets/images/logo.png" alt="IOCL Logo">
+                    IOCL Fuel Station
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="add_transaction.html">Add Transaction</a></li>
+                    <li><a href="transaction_history.html">Transaction History</a></li>
+                    <li><a href="dashboard.html">Dashboard/Reports</a></li>
+                    <li><a href="regular_customers.html">Regular Customers</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="chatbot_page.html">Chat with Us</a></li>
+                    <li><button id="themeToggle" class="theme-toggle-btn"><i class="fas fa-moon"></i></button></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="dashboard-container">
+        <div class="container">
+            <h1>Dashboard & Reports</h1>
+
+            <div class="dashboard-grid">
+                <div class="card stat-card">
+                    <div class="card-icon"><i class="fas fa-receipt"></i></div>
+                    <div class="card-content">
+                        <h3>Total Transactions</h3>
+                        <p id="totalTransactions">0</p>
+                    </div>
+                </div>
+                <div class="card stat-card">
+                    <div class="card-icon"><i class="fas fa-gas-pump"></i></div>
+                    <div class="card-content">
+                        <h3>Total Petrol Sold (Liters)</h3>
+                        <p id="totalPetrolSold">0.00</p>
+                    </div>
+                </div>
+                <div class="card stat-card">
+                    <div class="card-icon"><i class="fas fa-gas-pump"></i></div>
+                    <div class="card-content">
+                        <h3>Total Diesel Sold (Liters)</h3>
+                        <p id="totalDieselSold">0.00</p>
+                    </div>
+                </div>
+                <div class="card stat-card">
+                    <div class="card-icon"><i class="fas fa-rupee-sign"></i></div>
+                    <div class="card-content">
+                        <h3>Total Revenue (₹)</h3>
+                        <p id="totalRevenue">0.00</p>
+                    </div>
+                </div>
+
+                <div class="card chart-card chart-card-large">
+                    <h2>Fuel Sales Share</h2>
+                    <canvas id="fuelShareChart"></canvas>
+                </div>
+                <div class="card chart-card chart-card-large">
+                    <h2>Daily Sales (Liters)</h2>
+                    <canvas id="dailySalesChart"></canvas>
+                </div>
+               
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 IOCL Fuel Station. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/dashboard.js"></script> <!-- Specific script for this page -->
+    <script src="js/chatbot.js"></script> <!-- Specific script for chatbot -->
+    
+</body>
+</html>

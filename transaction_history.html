@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction History - IOCL Fuel Station</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="logo">
+                    <img src="https://www.iocl.com/assets/images/logo.png" alt="IOCL Logo">
+                    IOCL Fuel Station
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="add_transaction.html">Add Transaction</a></li>
+                    <li><a href="transaction_history.html">Transaction History</a></li>
+                    <li><a href="dashboard.html">Dashboard/Reports</a></li>
+                    <li><a href="regular_customers.html">Regular Customers</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="chatbot_page.html">Chat with Us</a></li>
+                    <li><button id="themeToggle" class="theme-toggle-btn"><i class="fas fa-moon"></i></button></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="history-container">
+        <div class="container">
+            <h1>Transaction History</h1>
+
+            <div class="controls-card card">
+                <div class="control-group">
+                    <label for="searchBar">Search:</label>
+                    <input type="text" id="searchBar" placeholder="Customer Name or Vehicle Number...">
+                </div>
+                <div class="control-group">
+                    <label for="sortBy">Sort by:</label>
+                    <select id="sortBy">
+                        <option value="dateTime">Date</option>
+                        <option value="fuelType">Fuel Type</option>
+                        <option value="totalAmount">Amount</option>
+                    </select>
+                </div>
+                <div class="control-buttons">
+                    <button id="exportExcelBtn" class="btn"><i class="fas fa-file-excel"></i> Export to Excel</button>
+                    <button id="clearHistoryBtn" class="btn clear-btn"><i class="fas fa-trash-alt"></i> Clear History</button>
+                </div>
+            </div>
+
+            <div class="table-responsive card">
+                <table id="transactionTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Customer Name</th>
+                            <th>Vehicle Number</th>
+                            <th>Fuel Type</th>
+                            <th>Quantity (Liters)</th>
+                            <th>Rate (₹/Liter)</th>
+                            <th>Total (₹)</th>
+                            <th>Date & Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Transactions will be loaded here by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            <p id="noTransactionsMessage" style="text-align: center; margin-top: 20px; display: none;">No transactions to display.</p>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 IOCL Fuel Station. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/transaction_history.js"></script> <!-- Specific script for this page -->
+    <script src="js/chatbot.js"></script> <!-- Specific script for chatbot -->
+</body>
+</html>

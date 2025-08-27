@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - IOCL Fuel Station</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .contact-container {
+            padding: 80px 0 50px;
+            min-height: calc(100vh - 120px);
+            background-color: #f9f9f9;
+            transition: background-color 0.3s ease;
+        }
+
+        .contact-container h1 {
+            text-align: center;
+            color: #c60021;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+        }
+
+        .contact-info,
+        .contact-form-section {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .contact-info h2,
+        .contact-form-section h2 {
+            color: #c60021;
+            margin-bottom: 20px;
+            font-size: 2rem;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .contact-info p {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .contact-info i {
+            margin-right: 10px;
+            color: #ffcc00;
+        }
+
+        .contact-form-section .form-group {
+            margin-bottom: 15px;
+        }
+
+        .contact-form-section label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .contact-form-section input[type="text"],
+        .contact-form-section input[type="email"],
+        .contact-form-section textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 1rem;
+            background-color: white;
+            color: #333;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .contact-form-section textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .contact-form-section input[type="text"]:focus,
+        .contact-form-section input[type="email"]:focus,
+        .contact-form-section textarea:focus {
+            border-color: #c60021;
+            outline: none;
+            box-shadow: 0 0 5px rgba(198, 0, 33, 0.3);
+        }
+
+        .contact-form-section .btn {
+            width: auto;
+            padding: 10px 25px;
+            margin-top: 10px;
+        }
+
+        /* Dark Mode for Contact Page */
+        body.dark-mode .contact-container {
+            background-color: #2c2c2c;
+        }
+
+        body.dark-mode .contact-info,
+        body.dark-mode .contact-form-section {
+            background-color: #3a3a3a;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+        }
+
+        body.dark-mode .contact-container h1,
+        body.dark-mode .contact-info h2,
+        body.dark-mode .contact-form-section h2 {
+            color: #ffcc00;
+        }
+
+        body.dark-mode .contact-info p,
+        body.dark-mode .contact-form-section label {
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .contact-form-section input[type="text"],
+        body.dark-mode .contact-form-section input[type="email"],
+        body.dark-mode .contact-form-section textarea {
+            background-color: #4a4a4a;
+            border-color: #666;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .contact-form-section input[type="text"]:focus,
+        body.dark-mode .contact-form-section input[type="email"]:focus,
+        body.dark-mode .contact-form-section textarea:focus {
+            box-shadow: 0 0 5px rgba(255, 204, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="logo">
+                    <img src="https://www.iocl.com/assets/images/logo.png" alt="IOCL Logo">
+                    IOCL Fuel Station
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="add_transaction.html">Add Transaction</a></li>
+                    <li><a href="transaction_history.html">Transaction History</a></li>
+                    <li><a href="dashboard.html">Dashboard/Reports</a></li>
+                    <li><a href="regular_customers.html">Regular Customers</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="chatbot_page.html">Chat with Us</a></li>
+                    <li><button id="themeToggle" class="theme-toggle-btn"><i class="fas fa-moon"></i></button></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="contact-container">
+        <div class="container">
+            <h1>Get in Touch with IOCL Fuel Station</h1>
+
+            <div class="contact-info">
+                <h2>Our Details</h2>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Fuel Station Road, Oil City, State - 123456</p>
+                <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                <p><i class="fas fa-envelope"></i> info@ioclfuelstation.com</p>
+                <p><i class="fas fa-clock"></i> Monday - Sunday: 6:00 AM - 10:00 PM</p>
+            </div>
+
+            <div class="contact-form-section">
+                <h2>Send Us a Message</h2>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Your Name:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Your Email:</label>
+                        <input type="email" id="email" name="_replyto" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject:</label>
+                        <input type="text" id="subject" name="subject">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message:</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 IOCL Fuel Station. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 IOCL Fuel Station. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

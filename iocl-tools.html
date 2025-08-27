@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IOCL Tools - FlexiConvert & Pro Utilities</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.7.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+
+  <style>
+    /* 🔢 Calculator Dialog Styles */
+    #calcDialog {
+      position: fixed;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 320px;
+      background: #fff;
+      border: 2px solid #c60021;
+      border-radius: 8px;
+      padding: 20px;
+      display: none;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    #calcDialog h2 {
+      margin-top: 0;
+      text-align: center;
+      color: #c60021;
+    }
+    #calcScreen {
+      width: 100%;
+      padding: 10px;
+      font-size: 1.2em;
+      margin-bottom: 10px;
+      text-align: right;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+    .calc-grid button {
+      padding: 12px;
+      font-size: 1em;
+      background: #f5f5f5;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .calc-grid button.op { background: #c60021; color:#fff; }
+    .calc-grid button:hover { background: #ddd; }
+    #overlay {
+      position: fixed;
+      top:0; left:0; right:0; bottom:0;
+      background: rgba(0,0,0,0.4);
+      display: none;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <div class="container">
+        <a href="index.html" class="logo">
+          <img src="https://www.iocl.com/assets/images/logo.png" alt="IOCL Logo" style="height:40px;vertical-align:middle;">
+          IOCL Fuel Station
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="add_transaction.html">Add Transaction</a></li>
+          <li><a href="transaction_history.html">Transaction History</a></li>
+          <li><a href="dashboard.html">Dashboard/Reports</a></li>
+          <li><a href="regular_customers.html">Regular Customers</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="chatbot_page.html">Chat with Us</a></li>
+          <li><a href="iocl-tools.html" class="active">IOCL Tools</a></li>
+          <li><button id="themeToggle" class="theme-toggle-btn"><i class="fas fa-moon"></i></button></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Tools Section -->
+  <main class="tools-container">
+    <div class="container">
+      <h1>⚙️ IOCL Tools - FlexiConvert & Pro Utilities</h1>
+      <p>Convert files, calculate finance, generate QR codes, and more.</p>
+
+      <!-- Image Converter -->
+      <div class="card">
+        <h2>🖼 Image Converter</h2>
+        <input type="file" id="imgInput" accept="image/*">
+        <select id="imgFormat">
+          <option value="image/png">PNG</option>
+          <option value="image/jpeg">JPG</option>
+          <option value="image/webp">WEBP</option>
+          <option value="image/bmp">BMP</option>
+        </select>
+        <button class="btn" onclick="convertImage()">Convert</button>
+        <a id="imgDownload" class="btn" style="display:none;">Download</a>
+      </div>
+
+      <!-- Images to PDF -->
+      <div class="card">
+        <h2>🖼➡️📄 Images to PDF</h2>
+        <input type="file" id="multiImgs" accept="image/*" multiple>
+        <button class="btn" onclick="imagesToPdf()">Convert</button>
+      </div>
+
+      <!-- Merge PDFs -->
+      <div class="card">
+        <h2>📚 Merge PDFs</h2>
+        <input type="file" id="mergePdfs" accept="application/pdf" multiple>
+        <button class="btn" onclick="mergePdf()">Merge</button>
+      </div>
+
+      <!-- Split PDF -->
+      <div class="card">
+        <h2>✂️ Split PDF</h2>
+        <input type="file" id="splitPdf" accept="application/pdf">
+        <input type="text" id="splitPages" placeholder="Pages e.g. 1,3-5">
+        <button class="btn" onclick="splitPdfFunc()">Split</button>
+      </div>
+
+      <!-- JSON to CSV -->
+      <div class="card">
+        <h2>📊 JSON to CSV</h2>
+        <textarea id="jsonInput" placeholder="Paste JSON"></textarea>
+        <button class="btn" onclick="jsonToCsv()">Convert</button>
+        <textarea id="csvOutput" placeholder="CSV output"></textarea>
+      </div>
+
+      <!-- File to Base64 -->
+      <div class="card">
+        <h2>🔐 File ↔ Base64</h2>
+        <input type="file" id="b64file">
+        <button class="btn" onclick="fileToBase64()">Convert</button>
+        <textarea id="b64out"></textarea>
+      </div>
+
+      <!-- Text to Speech -->
+      <div class="card">
+        <h2>🔊 Text to Speech</h2>
+        <textarea id="ttsText" placeholder="Type text"></textarea>
+        <button class="btn" onclick="speakText()">Speak</button>
+      </div>
+
+      <!-- Financial: Simple Interest -->
+      <div class="card">
+        <h2>📈 Simple Interest</h2>
+        <input id="siP" type="number" placeholder="Principal">
+        <input id="siR" type="number" placeholder="Rate %">
+        <input id="siT" type="number" placeholder="Time (years)">
+        <button class="btn" onclick="calcSI()">Calculate</button>
+        <p id="siOut"></p>
+      </div>
+
+      <!-- BMI Calculator -->
+      <div class="card">
+        <h2>⚖️ BMI Calculator</h2>
+        <input id="bmiW" type="number" placeholder="Weight (kg)">
+        <input id="bmiH" type="number" placeholder="Height (m)">
+        <button class="btn" onclick="calcBMI()">Calculate</button>
+        <p id="bmiOut"></p>
+      </div>
+
+      <!-- QR Generator -->
+      <div class="card">
+        <h2>🔳 QR Code Generator</h2>
+        <input id="qrText" type="text" placeholder="Enter text">
+        <button class="btn" onclick="makeQR()">Generate</button>
+        <canvas id="qrCanvas"></canvas>
+      </div>
+
+      <!-- Scientific Calculator -->
+      <div class="card">
+        <h2>🔢 Scientific Calculator</h2>
+        <button class="btn" onclick="openCalculator()">Open Calculator</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- 🔢 Calculator Dialog -->
+  <div id="overlay"></div>
+  <div id="calcDialog">
+    <h2>Scientific Calculator</h2>
+    <input type="text" id="calcScreen" readonly>
+    <div class="calc-grid">
+      <button onclick="appendVal('7')">7</button>
+      <button onclick="appendVal('8')">8</button>
+      <button onclick="appendVal('9')">9</button>
+      <button class="op" onclick="appendVal('/')">÷</button>
+      <button onclick="appendVal('4')">4</button>
+      <button onclick="appendVal('5')">5</button>
+      <button onclick="appendVal('6')">6</button>
+      <button class="op" onclick="appendVal('*')">×</button>
+      <button onclick="appendVal('1')">1</button>
+      <button onclick="appendVal('2')">2</button>
+      <button onclick="appendVal('3')">3</button>
+      <button class="op" onclick="appendVal('-')">-</button>
+      <button onclick="appendVal('0')">0</button>
+      <button onclick="appendVal('.')">.</button>
+      <button onclick="appendVal('%')">%</button>
+      <button class="op" onclick="appendVal('+')">+</button>
+      <button onclick="appendVal('Math.sqrt(')">√</button>
+      <button onclick="appendVal('Math.pow(')">^</button>
+      <button onclick="appendVal('Math.PI')">π</button>
+      <button onclick="appendVal('Math.log(')">log</button>
+      <button onclick="appendVal('Math.sin(')">sin</button>
+      <button onclick="appendVal('Math.cos(')">cos</button>
+      <button onclick="appendVal('Math.tan(')">tan</button>
+      <button onclick="clearScreen()">C</button>
+      <button class="op" onclick="calculate()">=</button>
+    </div>
+    <div style="text-align:center;margin-top:10px;">
+      <button onclick="closeCalculator()">Close</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 IOCL Fuel Station. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    /************* 🔧 File Converters *************/
+    function convertImage(){
+      const f=document.getElementById('imgInput').files[0];if(!f)return;
+      const format=document.getElementById('imgFormat').value;
+      const r=new FileReader();r.onload=e=>{let img=new Image();img.onload=()=>{
+        let c=document.createElement('canvas');c.width=img.width;c.height=img.height;
+        c.getContext('2d').drawImage(img,0,0);
+        c.toBlob(b=>{let url=URL.createObjectURL(b);let a=document.getElementById('imgDownload');
+        a.href=url;a.download='converted.'+format.split('/')[1];a.style.display='inline-block';a.textContent='Download';},format);
+      };img.src=e.target.result;};r.readAsDataURL(f);
+    }
+
+    async function imagesToPdf(){
+      const f=document.getElementById('multiImgs').files;if(!f.length)return;
+      const {PDFDocument}=PDFLib;const pdf=await PDFDocument.create();
+      for(let x of f){let b=await x.arrayBuffer();
+        let im;try{im=await pdf.embedJpg(b);}catch{im=await pdf.embedPng(b);}
+        let pg=pdf.addPage([im.width,im.height]);pg.drawImage(im,{x:0,y:0,width:im.width,height:im.height});
+      }
+      let bytes=await pdf.save();downloadFile(bytes,'images.pdf','application/pdf');
+    }
+
+    async function mergePdf(){
+      const files=document.getElementById('mergePdfs').files;
+      if(files.length<2){alert("Select at least 2 PDFs");return;}
+      const {PDFDocument}=PDFLib;const mergedPdf=await PDFDocument.create();
+      for(let f of files){
+        let b=await f.arrayBuffer();let pdf=await PDFDocument.load(b);
+        let pages=await mergedPdf.copyPages(pdf,pdf.getPageIndices());
+        pages.forEach(p=>mergedPdf.addPage(p));
+      }
+      let out=await mergedPdf.save();downloadFile(out,"merged.pdf","application/pdf");
+    }
+
+    async function splitPdfFunc(){
+      const f=document.getElementById('splitPdf').files[0];
+      const pgs=document.getElementById('splitPages').value;if(!f||!pgs)return;
+      const {PDFDocument}=PDFLib;let b=await f.arrayBuffer();
+      let pdf=await PDFDocument.load(b);let out=await PDFDocument.create();
+      let ranges=pgs.split(',').map(x=>x.trim());
+      for(let r of ranges){
+        if(r.includes('-')){let [s,e]=r.split('-').map(n=>parseInt(n)-1);
+          for(let i=s;i<=e;i++){let [p]=await out.copyPages(pdf,[i]);out.addPage(p);}}
+        else{let i=parseInt(r)-1;let [p]=await out.copyPages(pdf,[i]);out.addPage(p);}
+      }
+      let bytes=await out.save();downloadFile(bytes,"split.pdf","application/pdf");
+    }
+
+    function jsonToCsv(){try{let j=JSON.parse(document.getElementById('jsonInput').value);
+      if(!Array.isArray(j))return;let k=Object.keys(j[0]);let csv=[k.join(',')];
+      j.forEach(o=>csv.push(k.map(x=>o[x]).join(',')));
+      document.getElementById('csvOutput').value=csv.join('\\n');}catch(e){alert('Invalid JSON');}}
+    function fileToBase64(){const f=document.getElementById('b64file').files[0];if(!f)return;
+      let r=new FileReader();r.onload=()=>{document.getElementById('b64out').value=r.result;};r.readAsDataURL(f);}
+    function speakText(){let t=document.getElementById('ttsText').value;if(!t)return;let u=new SpeechSynthesisUtterance(t);speechSynthesis.speak(u);}
+    function downloadFile(d,n,t){let b=new Blob([d],{type:t});let url=URL.createObjectURL(b);
+      let a=document.createElement('a');a.href=url;a.download=n;a.click();URL.revokeObjectURL(url);}
+
+    /************* 📈 Financial Tools *************/
+    function calcSI(){let p=+siP.value,r=+siR.value,t=+siT.value;siOut.innerText="SI = "+(p*r*t/100).toFixed(2);}
+    function calcBMI(){let w=+bmiW.value,h=+bmiH.value;bmiOut.innerText="BMI = "+(w/(h*h)).toFixed(2);}
+    function makeQR(){new QRious({element:qrCanvas,size:200,value:qrText.value});}
+
+    /************* 🔢 Calculator *************/
+    function openCalculator(){document.getElementById('calcDialog').style.display='block';document.getElementById('overlay').style.display='block';}
+    function closeCalculator(){document.getElementById('calcDialog').style.display='none';document.getElementById('overlay').style.display='none';}
+    function appendVal(v){document.getElementById('calcScreen').value+=v;}
+    function clearScreen(){document.getElementById('calcScreen').value="";}
+    function calculate(){
+      try{let exp=document.getElementById('calcScreen').value;
+        let res=eval(exp);document.getElementById('calcScreen').value=res;}
+      catch{alert("Invalid Expression");}
+    }
+  </script>
+</body>
+</html>
